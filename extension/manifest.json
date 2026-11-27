@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Local Translator",
+  "version": "1.1.1",
+  "description": "Translate emails on your own machine (local MT server or Ollama), in place, like Gmail's translate bar. Works in the classic reader, Thunderbird's conversation view and Thunderbird Conversations.",
+  "author": "Orko Garai",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "local-translator@garai.ca",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "content_security_policy": "script-src 'self'; object-src 'none'",
+  "icons": { "64": "icons/icon.svg" },
+  "background": {
+    "scripts": ["lib/settings.js", "lib/text.js", "lib/engines.js", "background.js"]
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "permissions": ["messagesRead", "menus", "storage", "http://127.0.0.1/*", "http://localhost/*"],
+  "experiment_apis": {
+    "ltInline": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["ltInline"]],
+        "script": "experiment/implementation.js"
+      }
+    }
+  }
+}

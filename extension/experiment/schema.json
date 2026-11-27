@@ -1,0 +1,33 @@
+[
+  {
+    "namespace": "ltInline",
+    "description": "Adds a translate bar to displayed messages (classic reader, Thunderbird's conversation view and the Conversations add-on) and translates the message in place.",
+    "functions": [
+      {
+        "name": "start",
+        "type": "function",
+        "async": true,
+        "description": "Start watching for displayed messages. Also adds the bar to messages already on screen.",
+        "parameters": []
+      },
+      {
+        "name": "refresh",
+        "type": "function",
+        "async": true,
+        "description": "Settings changed: re-check messages on screen.",
+        "parameters": []
+      }
+    ],
+    "events": [
+      {
+        "name": "onRequest",
+        "type": "function",
+        "description": "The injected bar needs something from the extension (settings, language detection, translation). The listener's return value is sent back.",
+        "parameters": [
+          { "name": "kind", "type": "string" },
+          { "name": "data", "type": "any", "optional": true }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>plain test</title>
+<script>
+window.ExtensionAPI = class {}; window.ExtensionCommon = { EventManager: class { api() { return {}; } } };
+window.Services = { obs: { addObserver() {} }, wm: { getEnumerator() { return []; } } };
+</script>
+<script src="../extension/experiment/implementation.js"></script></head>
+<body><div class="moz-text-plain" wrap="true" graphical-quote="true" style="font-family: -moz-fixed; font-size: 12px;" lang="x-unicode"><pre wrap="" class="moz-quote-pre">Hola Orko,
+
+gracias por tu mensaje de ayer. He revisado el documento que nos enviaste y
+creo que la propuesta tiene buena pinta, aunque hay un par de puntos que me
+gustaría comentar contigo antes de la reunión del jueves.
+
+Mira <a class="moz-txt-link-freetext" href="https://example.org/doc">https://example.org/doc</a> cuando puedas.
+
+Un saludo,
+Marta
+</pre><blockquote type="cite">Hi Marta, here is the proposal.</blockquote></div>
+<script>
+fireRequest = async (kind, data) => {
+  if (kind === "settings") return { engine: "fast", targetLangs: ["en"], autoLangs: [], inlineBar: true, translateQuotes: false };
+  if (kind === "detect") return "es";
+  if (kind === "translateUnits") {
+    const r = await fetch("http://127.0.0.1:5005/translate_runs", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: data.src, target: data.tgt, blocks: data.blocks, kinds: data.kinds }) });
+    return await r.json();
+  }
+};
+window.addEventListener("load", () => setup(document));
+</script></body></html>

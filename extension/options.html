@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Local Translator settings</title>
+    <link rel="stylesheet" href="translate.css" />
+    <style>
+      body { padding: 12px 16px; max-width: 640px; }
+      .row { display: grid; grid-template-columns: 190px 1fr; gap: 8px; align-items: center; margin: 8px 0; }
+      input[type="text"] { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--fg); }
+      h3 { margin: 18px 0 6px; font-size: 13px; }
+      .help { color: var(--muted); font-size: 12px; margin: 4px 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .chip { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1px 4px 1px 9px; }
+      .chip button { border: none; background: none; padding: 0 4px; color: var(--muted); }
+      #test-out { white-space: pre-wrap; font-size: 12px; color: var(--muted); }
+      code { font-size: 11.5px; }
+    </style>
+  </head>
+  <body>
+    <h3>Languages</h3>
+    <div class="row">
+      <label>Translate into</label>
+      <div class="chips" id="targets"></div>
+    </div>
+    <p class="help">
+      The languages you read. Messages in these languages get no translate bar; the first one is the
+      default target. The fast server only needs models into these languages:
+      <code id="install-cmd"></code>
+    </p>
+    <div class="row">
+      <label>Always translate from</label>
+      <div class="chips" id="autos"></div>
+    </div>
+    <p class="help">Set from the bar on a message ("Always translate Spanish").</p>
+
+    <h3>In messages</h3>
+    <div class="row">
+      <label for="inlineBar">Show the translate bar</label>
+      <span><input type="checkbox" id="inlineBar" /></span>
+    </div>
+    <div class="row">
+      <label for="translateQuotes">Translate quoted replies</label>
+      <span><input type="checkbox" id="translateQuotes" /></span>
+    </div>
+    <div class="row">
+      <label for="engine">Engine</label>
+      <select id="engine">
+        <option value="fast">Fast: local MT server (CTranslate2)</option>
+        <option value="ollama">LLM: Ollama</option>
+      </select>
+    </div>
+
+    <h3>Fast engine</h3>
+    <div class="row">
+      <label for="fastUrl">Server URL</label>
+      <input type="text" id="fastUrl" />
+    </div>
+    <p class="help">Installed: <span id="fast-langs">…</span></p>
+
+    <h3>LLM engine</h3>
+    <div class="row">
+      <label for="ollamaUrl">Ollama URL</label>
+      <input type="text" id="ollamaUrl" />
+    </div>
+    <div class="row">
+      <label for="ollamaModel">Model</label>
+      <select id="ollamaModel"></select>
+    </div>
+    <div class="row">
+      <label for="ollamaKeepAlive">Keep model loaded for</label>
+      <input type="text" id="ollamaKeepAlive" />
+    </div>
+    <p class="help">Keeping the model loaded avoids a reload of several seconds on the next translation.</p>
+
+    <h3>Check</h3>
+    <button id="test">Test both engines</button>
+    <div id="test-out"></div>
+
+    <script src="lib/settings.js"></script>
+    <script src="lib/text.js"></script>
+    <script src="lib/engines.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+[Unit]
+Description=Local machine-translation server for the Thunderbird Local Translator add-on
+After=network.target
+
+[Service]
+# Installed by install-server.sh, which fills in the path to ltserver.py.
+ExecStart=/usr/bin/uv run --quiet --script @LTSERVER@ serve --port 5005
+Restart=on-failure
+# uv exits with 143 when systemd stops it with SIGTERM; that is a normal stop.
+SuccessExitStatus=143
+Nice=5
+
+[Install]
+WantedBy=default.target

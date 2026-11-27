@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Local Translator</title>
+    <link rel="stylesheet" href="../extension/translate.css" />
+  </head>
+  <body>
+    <header id="bar">
+      <select id="src" title="Source language"></select>
+      <span class="arrow">→</span>
+      <select id="tgt" title="Target language"></select>
+      <div class="seg" id="engine" role="radiogroup" title="Translation engine">
+        <button data-engine="fast" title="Local MT server: very fast">Fast</button>
+        <button data-engine="ollama" title="Ollama LLM: better wording, slower">LLM</button>
+      </div>
+      <label class="chk" title="Hide quoted replies and earlier messages">
+        <input type="checkbox" id="hideQuoted" /> Hide quotes
+      </label>
+      <span class="spacer"></span>
+      <button id="openWindow" class="icon" title="Open in a window">⧉</button>
+      <button id="options" class="icon" title="Settings">⚙</button>
+    </header>
+    <main id="list"></main>
+    <template id="card-tpl">
+      <article class="card">
+        <div class="head">
+          <div class="meta">
+            <div class="subject"></div>
+            <div class="from"></div>
+          </div>
+          <button class="toggle-orig small">Original</button>
+        </div>
+        <div class="status"></div>
+        <div class="body"></div>
+      </article>
+    </template>
+    <script src="mock.js"></script>
+    <script src="../extension/lib/settings.js"></script>
+    <script src="../extension/lib/text.js"></script>
+    <script src="../extension/lib/engines.js"></script>
+    <script src="../extension/translate.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>inline test</title>
+<script>
+// Stand-ins for the privileged globals the experiment uses.
+window.ExtensionAPI = class {};
+window.ExtensionCommon = { EventManager: class { constructor(o) { this.o = o; } api() { return {}; } } };
+window.Services = { obs: { addObserver() {}, removeObserver() {} }, wm: { getEnumerator() { return []; } } };
+</script>
+<script src="../extension/experiment/implementation.js"></script>
+<style>body { font-family: Arial, sans-serif; max-width: 680px; margin: 16px; } td { border: 1px solid #ccc; padding: 4px 8px; }</style>
+</head><body>
+<h2 style="color:#2a6">Reunión del jueves</h2>
+<p>Hola Orko,</p>
+<p>Gracias por tu mensaje de ayer. He revisado <b>el documento</b> que nos enviaste y creo que la propuesta tiene buena pinta. Puedes ver los comentarios en <a href="https://example.org/doc">este enlace</a>.</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAIAAAAt/+nTAAAAKklEQVR4nO3OMQEAAAgDoGv/zqlmQwQKyLsZQUFBQUFBQUFBQUFBQUFBXyfYAQEh0b0vAAAAAElFTkSuQmCC" width="128" height="64" alt="gráfico"></p>
+<p>Antes de la reunión, revisa estos puntos:</p>
+<ul><li>El <i>calendario</i> parece demasiado ajustado.</li><li>Necesitamos aclarar quién hace las pruebas.</li></ul>
+<table><tr><td>Fase</td><td>Fecha</td></tr><tr><td>Primera fase</td><td>15 de enero</td></tr></table>
+<p>¿Podemos hablar mañana por la tarde? Escríbeme a <a href="mailto:marta@example.org">marta@example.org</a>.</p>
+<p>Un saludo,<br>Marta</p>
+<div class="gmail_quote"><div class="gmail_attr">El lun, 23 nov 2026, Orko escribió:</div><blockquote>Hi Marta, here is the proposal.</blockquote></div>
+<script>
+const SERVER = "http://127.0.0.1:5005";
+const settings = { engine: new URLSearchParams(location.search).get("engine") || "fast", targetLangs: ["en"], autoLangs: [], inlineBar: true, translateQuotes: false };
+fireRequest = async (kind, data) => {
+  if (kind === "settings") return settings;
+  if (kind === "setSettings") { Object.assign(settings, data); return true; }
+  if (kind === "detect") return "es";
+  if (kind === "translateUnits") {
+    const r = await fetch(SERVER + "/translate_runs", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: data.src, target: data.tgt, blocks: data.blocks, kinds: data.kinds }) });
+    const j = await r.json(); return j.error ? { error: j.error } : { blocks: j.blocks };
+  }
+  if (kind === "translatePieces") {
+    const r = await fetch(SERVER + "/translate", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: data.src, target: data.tgt, q: data.texts }) });
+    return { texts: (await r.json()).translatedText };
+  }
+  if (kind === "translateText") {
+    const r = await fetch("http://127.0.0.1:11434/api/chat", { method: "POST", body: JSON.stringify({ model: "translategemma", stream: false, options: { temperature: 0 },
+      messages: [{ role: "user", content: "Translate the following Spanish text into English. Produce only the translation.\n\n\n" + data.text }] }) });
+    return { text: (await r.json()).message.content.trim() };
+  }
+};
+window.addEventListener("load", () => setup(document));
+</script>
+</body></html>
